@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flower Fury — Stage 1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="desk-shell">
+    <header class="sketch-bar" aria-label="Game controls">
+      <div class="sketch-brand">
+        <span class="sketch-title">“Flower Fury”</span>
+        <span class="sketch-tag">Stage 1</span>
+        <span id="pad-status" class="pad-pill" data-connected="false" aria-live="polite">
+          Controller: Press Button
+        </span>
+      </div>
+      <div class="sketch-toolbar">
+        <button type="button" id="btn-autofire" class="ink-btn" aria-pressed="false" title="Toggle Auto-Shoot (T)">
+          Auto-Shoot: <span id="autofire-label">Off</span>
+        </button>
+        <button type="button" id="btn-mute" class="ink-btn" aria-pressed="false" title="Mute / Unmute Sound (M)">
+          Sound: <span id="mute-label">On</span>
+        </button>
+        <button type="button" id="btn-pause" class="ink-btn" title="Pause Game (P)">
+          Pause
+        </button>
+        <button type="button" id="btn-controls" class="ink-btn" title="View Controls">
+          Controls
+        </button>
+      </div>
+    </header>
+
+    <section class="paper-stage" aria-label="Flower Fury arcade game">
+      <canvas
+        id="game-canvas"
+        width="1280"
+        height="720"
+        tabindex="0"
+        aria-label="Flower Fury game canvas"
+      ></canvas>
+      <div id="touch-controls" class="touch-controls" hidden aria-label="On-screen touch controls">
+        <div id="touch-stick-surface" class="touch-stick-surface" aria-label="Touch and drag anywhere to move and aim"></div>
+        <span id="touch-move-hint" class="touch-move-hint" aria-hidden="true">Drag anywhere to move</span>
+        <div id="touch-stick" class="touch-stick" data-active="false" aria-hidden="true">
+          <span class="stick-arrow stick-up">&#9650;</span>
+          <span class="stick-arrow stick-down">&#9660;</span>
+          <span class="stick-arrow stick-left">&#9664;</span>
+          <span class="stick-arrow stick-right">&#9654;</span>
+          <div id="touch-stick-knob" class="touch-stick-knob"></div>
+        </div>
+        <div class="touch-actions" role="group" aria-label="Action buttons">
+          <button type="button" id="touch-dash" class="touch-btn touch-btn-sm" data-pressed="false"><span class="touch-label">DASH</span></button>
+          <button type="button" id="touch-super" class="touch-btn touch-btn-sm touch-btn-super" data-pressed="false" data-ready="false"><span class="touch-label">SUPER</span></button>
+          <button type="button" id="touch-shoot" class="touch-btn touch-btn-lg" data-pressed="false"><span class="touch-label">SHOOT</span></button>
+          <button type="button" id="touch-jump" class="touch-btn touch-btn-lg" data-pressed="false"><span class="touch-label">JUMP</span></button>
+        </div>
+      </div>
+    </section>
+
+    <footer id="quick-hint" class="quick-hint" aria-label="Quick key reference">
+      <span><kbd>Arrows</kbd> / <kbd>WASD</kbd> Move &amp; Aim</span>
+      <span><kbd>Space</kbd> / <kbd>Z</kbd> Jump &amp; Parry</span>
+      <span><kbd>X</kbd> / <kbd>J</kbd> Shoot</span>
+      <span><kbd>Shift</kbd> / <kbd>C</kbd> / <kbd>K</kbd> Dash</span>
+      <span><kbd>E</kbd> / <kbd>V</kbd> Super Blast</span>
+      <span><kbd>T</kbd> Auto-Shoot</span>
+    </footer>
+  </main>
+
+  <dialog id="controls-dialog" class="ink-dialog" closedby="any" aria-labelledby="controls-title">
+    <h1 id="controls-title">How to Play “Flower Fury”</h1>
+    <p class="dialog-lead">
+      Run across Sketchbook Meadow, hop across the floating cup platforms, blast garden baddies with your finger-gun dashes, and defeat the giant <strong>Flower Fury</strong> boss!
+    </p>
+    <div class="controls-grid">
+      <div class="control-head">
+        <span>Action</span>
+        <span>Xbox Controller</span>
+        <span>Keyboard</span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">Move &amp; 8-Way Aim</span>
+        <span class="control-keys"><kbd>Left Stick</kbd> / <kbd>D-Pad</kbd></span>
+        <span class="control-keys"><kbd>Arrows</kbd> or <kbd>WASD</kbd></span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">360° Free Aim</span>
+        <span class="control-keys"><kbd>Right Stick</kbd></span>
+        <span class="control-keys">Mouse Aim + Click</span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">Jump / Star Parry</span>
+        <span class="control-keys"><kbd>A</kbd> (<kbd>Down</kbd>+<kbd>A</kbd> drops bowls)</span>
+        <span class="control-keys"><kbd>Space</kbd> or <kbd>Z</kbd></span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">Finger-Gun Shoot</span>
+        <span class="control-keys"><kbd>X</kbd> or <kbd>RT</kbd></span>
+        <span class="control-keys"><kbd>X</kbd>, <kbd>J</kbd>, or Click</span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">Ink Dash (Dodge!)</span>
+        <span class="control-keys"><kbd>Y</kbd> or <kbd>LB</kbd></span>
+        <span class="control-keys"><kbd>Shift</kbd>, <kbd>C</kbd>, or <kbd>K</kbd></span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">Super Straw Blast</span>
+        <span class="control-keys"><kbd>B</kbd> (when Super is full)</span>
+        <span class="control-keys"><kbd>E</kbd>, <kbd>V</kbd>, or <kbd>L</kbd></span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">Lock Aim in Place</span>
+        <span class="control-keys">Hold <kbd>RB</kbd> or <kbd>LT</kbd></span>
+        <span class="control-keys">Hold <kbd>Q</kbd> or <kbd>I</kbd></span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">Auto-Shoot / Pause</span>
+        <span class="control-keys"><kbd>View</kbd> Auto &middot; <kbd>Menu</kbd> Pause</span>
+        <span class="control-keys"><kbd>T</kbd> Auto &middot; <kbd>P</kbd> Pause &middot; <kbd>M</kbd> Mute</span>
+      </div>
+    </div>
+    <p class="dialog-tip">
+      <strong>Xbox &amp; Touch Tip:</strong> Press any Xbox controller button to switch to controller mode, or tap on a touch screen to play with a floating drag-anywhere joystick plus compact Shoot, Jump, Dash &amp; Super buttons (press any key or joystick to switch right back!).
+    </p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="resume" class="ink-btn ink-btn-primary" autofocus>Back to Game</button>
+    </form>
+  </dialog>
+
+  <script defer src="src/sketch.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/gamepad.js"></script>
+  <script defer src="src/touch.js"></script>
+  <script defer src="src/sprites.js"></script>
+  <script defer src="src/stage1.js"></script>
+  <script defer src="src/boss.js"></script>
+  <script defer src="src/game.js"></script>
+</body>
+</html>
