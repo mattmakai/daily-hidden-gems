@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (e) {}
+  </script>
+  <title>The Matador Series — Steve Perry (1985–2023)</title>
+  <meta name="description" content="A spoiler-free reader's guide to Steve Perry's 10-book Matador science fiction series (1985–2023): reading order, publication timeline, martial arts background, and Goodreads ratings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Starfield Canvas -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="The Matador Series Home">
+        <span class="brand-emblem" aria-hidden="true">97</span>
+        <span class="brand-text">
+          <span class="brand-title">THE MATADOR</span>
+          <span class="brand-sub">STEVE PERRY • 1985–2023</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#universe">Overview</a>
+        <a href="#decades">Timeline</a>
+        <a href="#library">The 10 Books</a>
+        <a href="#sumito">Martial Arts</a>
+        <a href="#author">Steve Perry</a>
+        <a href="#reception">Ratings</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="spoiler-badge" title="Descriptions and timeline avoid major plot spoilers">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>Spoiler-Free</span>
+        </div>
+
+        <button type="button" id="theme-toggle" class="theme-toggle" title="Toggle light or dark mode">
+          <span class="theme-option theme-option-light">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+          <span class="theme-option theme-option-dark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-rings" aria-hidden="true">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">1985–2023 &bull; 10 NOVELS &bull; STEVE PERRY</p>
+          <h1 class="hero-title">
+            The Matador <span class="text-glow">Series</span>
+          </h1>
+          <p class="hero-lead">
+            Ten science fiction novels by <strong>Steve Perry</strong>, beginning with one former soldier&rsquo;s methodical campaign to dismantle an authoritarian Galactic Confederation.
+          </p>
+          <p class="hero-note">
+            Completed after two long hiatuses. Start with <em>The Man Who Never Missed</em> and read in publication order.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#library" class="btn btn-primary">Browse All 10 Books</a>
+            <a href="#decades" class="btn btn-secondary">Publication Timeline</a>
+          </div>
+
+          <dl class="hero-stats">
+            <div class="stat-item">
+              <dt>Novels</dt>
+              <dd>10</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Year Span</dt>
+              <dd>38</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Rated 4.0+</dt>
+              <dd>9<span class="stat-unit">/10</span></dd>
+            </div>
+            <div class="stat-item">
+              <dt>2023 Finale</dt>
+              <dd>4.41<span class="stat-unit">/5</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-showcase" aria-label="Featured book covers from across four decades">
+          <button type="button" class="cover-fan-card card-back-left" data-open-book="5" aria-label="View details for The 97th Step (1989)">
+            <img src="assets/covers/05-the-97th-step.jpg" alt="Cover of The 97th Step by Steve Perry" width="297" height="469">
+            <span class="fan-year">1989</span>
+          </button>
+          <button type="button" class="cover-fan-card card-back-right" data-open-book="9" aria-label="View details for The Musashi Flex (2006)">
+            <img src="assets/covers/09-the-musashi-flex.jpg" alt="Cover of The Musashi Flex by Steve Perry" width="286" height="475">
+            <span class="fan-year">2006</span>
+          </button>
+          <button type="button" class="cover-fan-card card-front-right" data-open-book="10" aria-label="View details for Churl: The Final Matador Novel (2023)">
+            <img src="assets/covers/10-churl.jpg" alt="Cover of Churl: The Final Matador Novel by Steve Perry" width="320" height="480">
+            <span class="fan-year">2023</span>
+          </button>
+          <button type="button" class="cover-fan-card card-center" data-open-book="1" aria-label="View details for The Man Who Never Missed (1985)">
+            <img src="assets/covers/01-the-man-who-never-missed.jpg" alt="Cover of The Man Who Never Missed by Steve Perry" width="264" height="475" fetchpriority="high">
+            <span class="fan-year">1985</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Matador Universe -->
+    <section id="universe" class="section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">OVERVIEW</p>
+          <h2 class="section-title">What Makes the Series Different</h2>
+          <p class="section-subtitle">
+            Space opera centered on martial discipline, psychological warfare, and how one person can destabilize an interstellar state.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal-on-scroll">
+            <span class="pillar-num" aria-hidden="true">01</span>
+            <h3>The Premise</h3>
+            <p>
+              In a future ruled by an authoritarian Galactic Confederation, former soldier <strong>Emile Khadaji</strong> swears off killing and builds a resistance of martial artists&mdash;the Matadors&mdash;to dismantle the government.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal-on-scroll">
+            <span class="pillar-num" aria-hidden="true">02</span>
+            <h3>Martial Arts &amp; Politics</h3>
+            <p>
+              Perry pairs martial arts training and Eastern philosophy with covert political organizing. Patience, misdirection, and restraint drive the plot alongside combat.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal-on-scroll">
+            <span class="pillar-num" aria-hidden="true">03</span>
+            <h3>Reputation as Strategy</h3>
+            <p>
+              Rumors, psychology, and a carefully engineered legend around a single figure become practical weapons against an interstellar empire.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal-on-scroll">
+            <span class="pillar-num" aria-hidden="true">04</span>
+            <h3>Anti-War Roots</h3>
+            <p>
+              Expanded from a single ~100,000-word Ace Books pitch into a trilogy at his editor&rsquo;s urging, the series uses that space to explore how to fight a regime without replicating its violence.
+            </p>
+          </article>
+        </div>
+
+        <blockquote class="featured-quote reveal-on-scroll">
+          <p>&ldquo;They are essentially anti-war novels, though they&rsquo;ve always sold pretty well on military bases.&rdquo;</p>
+          <footer>
+            <cite>&mdash; Steve Perry, September 2009</cite>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Four Decades Timeline -->
+    <section id="decades" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">1985 &rarr; 2023</p>
+          <h2 class="section-title">Publication Timeline</h2>
+          <p class="section-subtitle">
+            If you read these books in the 1980s or 1990s, the series continued. Perry returned twice&mdash;in 2006 and 2023&mdash;to add a distant prequel and a final novel.
+          </p>
+        </div>
+
+        <div class="timeline-track">
+          <article class="era-card reveal-on-scroll">
+            <div class="era-badge">1985 &ndash; 1986</div>
+            <h3 class="era-title">Original Trilogy</h3>
+            <p class="era-books">Books 1&ndash;3 &bull; <em>The Man Who Never Missed</em>, <em>Matadora</em>, <em>The Machiavelli Interface</em></p>
+            <p class="era-desc">
+              Launched with a 195-page debut, following Khadaji and his allies from covert organizing to open revolution.
+            </p>
+          </article>
+
+          <article class="era-card reveal-on-scroll">
+            <div class="era-badge">1988 &ndash; 1992</div>
+            <h3 class="era-title">The Expansion</h3>
+            <p class="era-books">Books 4&ndash;8 &bull; <em>The Omega Cage</em> through <em>Brother Death</em></p>
+            <p class="era-desc">
+              Five books in five years: a prison-break novel co-written with Michael Reaves, the prequel <em>The 97th Step</em> about Khadaji&rsquo;s mentor Pen, and follow-ups covering the next generation and supporting cast.
+            </p>
+          </article>
+
+          <article class="era-card era-hiatus reveal-on-scroll">
+            <div class="era-badge">14-Year Gap &bull; 2006</div>
+            <h3 class="era-title">The Distant Prequel</h3>
+            <p class="era-books">Book 9 &bull; <em>The Musashi Flex</em></p>
+            <p class="era-desc">
+              Fourteen years after <em>Brother Death</em>, Perry returned with a prequel set long before Khadaji&rsquo;s era, drawing directly on real-world Silat. <span class="era-note">(Some bibliographies list 2005; the Berkley print edition is dated 2006.)</span>
+            </p>
+          </article>
+
+          <article class="era-card era-finale reveal-on-scroll">
+            <div class="era-badge">17-Year Gap &bull; 2023</div>
+            <h3 class="era-title">The Finale</h3>
+            <p class="era-books">Book 10 &bull; <em>Churl: The Final Matador Novel</em></p>
+            <p class="era-desc">
+              Published January 15, 2023 (269 pages), nearly 38 years after Book 1. Set 20 years after the revolution, it brings the surviving Matadors and their families back together against an old enemy.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 10 Books Interactive Library -->
+    <section id="library" class="section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">BIBLIOGRAPHY</p>
+          <h2 class="section-title">All 10 Matador Novels</h2>
+          <p class="section-subtitle">
+            Select any cover for a spoiler-free summary, or filter by era and sort order.
+          </p>
+        </div>
+
+        <div class="library-controls" role="region" aria-label="Filter and sort books">
+          <div class="filter-group" role="group" aria-label="Filter by publishing era">
+            <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All 10 Books</button>
+            <button type="button" class="chip" data-filter="trilogy" aria-pressed="false">Original Trilogy (1985&ndash;86)</button>
+            <button type="button" class="chip" data-filter="expansion" aria-pressed="false">Expansion (1988&ndash;92)</button>
+            <button type="button" class="chip" data-filter="modern" aria-pressed="false">Modern Return (2006&ndash;23)</button>
+          </div>
+
+          <div class="sort-group">
+            <label for="book-sort" class="sort-label">Order:</label>
+            <select id="book-sort" class="sort-select">
+              <option value="publication" selected>Publication Order (Recommended)</option>
+              <option value="chronological">In-Universe Chronology</option>
+              <option value="rating">Highest Rated (Goodreads)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="reading-order-note" class="reading-note" aria-live="polite">
+          <strong>Publication Order (Recommended):</strong> Start with <em>The Man Who Never Missed</em> (1985) and read in release order so prequels like <em>The 97th Step</em> and <em>The Musashi Flex</em> build on what you already know.
+        </div>
+
+        <div id="books-grid" class="books-grid"></div>
+      </div>
+    </section>
+
+    <!-- Classics & Missed Gems Spotlight -->
+    <section id="spotlights" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">KEY BOOKS</p>
+          <h2 class="section-title">Prequels &amp; Later Books You Might Have Missed</h2>
+          <p class="section-subtitle">
+            The fan-favorite 1989 prequel plus the two post-2000 installments that many original readers missed.
+          </p>
+        </div>
+
+        <div class="spotlight-grid">
+          <article class="spotlight-card reveal-on-scroll">
+            <div class="spotlight-tag">Prequel &bull; 1989</div>
+            <div class="spotlight-body">
+              <img src="assets/covers/05-the-97th-step.jpg" alt="The 97th Step cover" width="297" height="469" loading="lazy" class="spotlight-cover">
+              <div>
+                <h3>The 97th Step</h3>
+                <p>
+                  Follows <strong>Pen</strong>, a member of the secretive Siblings of the Shroud order who later trains Khadaji. Focuses on martial arts training and the philosophy of <strong>Sumito</strong> (the 97 Steps).
+                </p>
+                <button type="button" class="btn-link" data-open-book="5">Book Details &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="spotlight-card spotlight-highlight reveal-on-scroll">
+            <div class="spotlight-tag">Often Missed &bull; 2006</div>
+            <div class="spotlight-body">
+              <img src="assets/covers/09-the-musashi-flex.jpg" alt="The Musashi Flex cover" width="286" height="475" loading="lazy" class="spotlight-cover">
+              <div>
+                <h3>The Musashi Flex</h3>
+                <p>
+                  Three fighters enter a brutal martial arts tournament set long before Khadaji&rsquo;s era. Closest in tone and focus to <em>The 97th Step</em>.
+                </p>
+                <button type="button" class="btn-link" data-open-book="9">Book Details &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="spotlight-card spotlight-highlight reveal-on-scroll">
+            <div class="spotlight-tag">The Finale &bull; 2023</div>
+            <div class="spotlight-body">
+              <img src="assets/covers/10-churl.jpg" alt="Churl: The Final Matador Novel cover" width="320" height="480" loading="lazy" class="spotlight-cover">
+              <div>
+                <h3>Churl: The Final Matador Novel</h3>
+                <p>
+                  Reunites the surviving Matadors and their children two decades after the revolution when an old enemy resurfaces. Rated highest in the series at <strong>4.41/5</strong> on Goodreads.
+                </p>
+                <button type="button" class="btn-link" data-open-book="10">Book Details &rarr;</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sumito & Silat Martial Arts Section -->
+    <section id="sumito" class="section">
+      <div class="container">
+        <div class="martial-layout">
+          <div class="martial-intro reveal-on-scroll">
+            <p class="eyebrow">MARTIAL ARTS</p>
+            <h2 class="section-title">Sumito, the 97 Steps, and Silat</h2>
+            <p>
+              Steve Perry practices <strong>Silat</strong>, a Southeast Asian martial arts tradition&mdash;but he did <em>not</em> originally base the fictional art of <strong>Sumito</strong> (the 97 Steps) on it.
+            </p>
+            <p>
+              He invented Sumito by combining six disciplines he had studied or observed. When he encountered Silat years later, he found that its real-world mechanics closely matched what he had written.
+            </p>
+          </div>
+
+          <div class="disciplines-panel reveal-on-scroll" aria-label="The six disciplines blended to invent Sumito">
+            <h3 class="panel-heading">Six Influences Behind Sumito</h3>
+            <ul class="disciplines-grid">
+              <li class="discipline-item">
+                <span class="disc-index">I</span>
+                <strong>Aikido</strong>
+                <span>Redirection &amp; balance</span>
+              </li>
+              <li class="discipline-item">
+                <span class="disc-index">II</span>
+                <strong>Kung Fu</strong>
+                <span>Form &amp; discipline</span>
+              </li>
+              <li class="discipline-item">
+                <span class="disc-index">III</span>
+                <strong>Tai Chi</strong>
+                <span>Internal flow</span>
+              </li>
+              <li class="discipline-item">
+                <span class="disc-index">IV</span>
+                <strong>Wushu</strong>
+                <span>Speed &amp; dynamics</span>
+              </li>
+              <li class="discipline-item">
+                <span class="disc-index">V</span>
+                <strong>Ballet</strong>
+                <span>Footwork &amp; poise</span>
+              </li>
+              <li class="discipline-item">
+                <span class="disc-index">VI</span>
+                <strong>Gymnastics</strong>
+                <span>Body control</span>
+              </li>
+            </ul>
+            <div class="silat-callout">
+              <span class="callout-label">Later Influence</span>
+              <p>Real-world <strong>Silat</strong> (taught by instructor Stevan Plinck) directly shaped <em>The Musashi Flex</em> (2006).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Steve Perry -->
+    <section id="author" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">THE AUTHOR</p>
+          <h2 class="section-title">Steve Perry</h2>
+          <p class="section-subtitle">
+            Born Steven Carl Perry in Baton Rouge, Louisiana in 1947. Author of more than 50 novels, along with short fiction and television scripts.
+          </p>
+        </div>
+
+        <div class="author-grid">
+          <div class="author-bio-card reveal-on-scroll">
+            <h3>Background</h3>
+            <p>
+              Before writing full-time, Perry worked as a:
+            </p>
+            <ul class="career-pills">
+              <li>Nurse</li>
+              <li>Private Detective</li>
+              <li>Lifeguard</li>
+              <li>Martial Arts Instructor</li>
+            </ul>
+            <p class="author-extra">
+              Outside the Matador series, he has written five <em>Conan</em> novels, the <em>Men in Black</em> novelization, other <em>Star Wars</em> fiction, and tie-in novels co-authored with his daughter, <strong>S. D. Perry</strong>.
+            </p>
+          </div>
+
+          <div class="credits-grid reveal-on-scroll">
+            <article class="credit-card">
+              <span class="credit-year">1996</span>
+              <h4>Star Wars: Shadows of the Empire</h4>
+              <p>Bestselling novel set between <em>The Empire Strikes Back</em> and <em>Return of the Jedi</em>.</p>
+            </article>
+
+            <article class="credit-card">
+              <span class="credit-year">1992</span>
+              <h4>Aliens: Earth Hive</h4>
+              <p>First of his <em>Aliens</em> novels, including later collaborations with S. D. Perry.</p>
+            </article>
+
+            <article class="credit-card">
+              <span class="credit-year">1992&ndash;95</span>
+              <h4>Batman: The Animated Series</h4>
+              <p>Wrote episodes including &ldquo;Night of the Ninja&rdquo; and &ldquo;Day of the Samurai&rdquo; for the Emmy-winning series.</p>
+            </article>
+
+            <article class="credit-card">
+              <span class="credit-year">Series</span>
+              <h4>Tom Clancy&rsquo;s Net Force</h4>
+              <p>Co-author and contributor to the techno-thriller series.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reader Reception / Ratings -->
+    <section id="reception" class="section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">READER RATINGS</p>
+          <h2 class="section-title">Goodreads Ratings</h2>
+          <p class="section-subtitle">
+            Nine of the ten novels sit above 4.0 out of 5 on Goodreads, with the 2023 finale rated highest.
+          </p>
+        </div>
+
+        <div class="ratings-card reveal-on-scroll">
+          <div id="ratings-chart" class="ratings-chart" role="list" aria-label="Goodreads reader ratings out of 5 for all 10 Matador novels"></div>
+          <p class="ratings-footnote">
+            Source: Goodreads reader ratings out of 5. Ratings are self-selected and sample sizes vary across titles.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">The Matador Series</p>
+        <p class="footer-sub">Spoiler-free reader&rsquo;s guide to Steve Perry&rsquo;s 10-book science fiction series (1985&ndash;2023).</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.goodreads.com/series/40536-matador" target="_blank" rel="noopener noreferrer">View Series on Goodreads &nearr;</a>
+        <a href="#top">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Book Details Modal Dialog -->
+  <dialog id="book-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <span id="modal-eyebrow" class="eyebrow"></span>
+        <form method="dialog">
+          <button type="submit" class="modal-close" aria-label="Close book details" autofocus>&times;</button>
+        </form>
+      </div>
+      <div class="modal-body">
+        <div class="modal-cover-wrap">
+          <img id="modal-cover" src="" alt="" width="295" height="475" fetchpriority="low">
+        </div>
+        <div class="modal-info">
+          <h2 id="modal-title" class="modal-title"></h2>
+          <div id="modal-meta" class="modal-meta"></div>
+          <p id="modal-summary" class="modal-summary"></p>
+          <p id="modal-details" class="modal-details"></p>
+          <div class="modal-footer-actions">
+            <a id="modal-goodreads" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on Goodreads &nearr;</a>
+            <form method="dialog">
+              <button type="submit" class="btn btn-secondary">Close</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

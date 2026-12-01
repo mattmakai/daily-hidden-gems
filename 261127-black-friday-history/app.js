@@ -1,26 +1,27 @@
-/* Black Friday, Charted: data and hand-drawn SVG charts.
+/* Black Friday, Charted: data and custom SVG charts.
    All money is US dollars. Sources are listed in the page footer. */
 
 const DATA = {
   timeline: [
-    { year: "1869", kind: "name", title: "The first \"Black Friday\" is a market crash", text: "On September 24, Jay Gould and James Fisk's attempt to corner the gold market fails and gold prices crash. The name meant a disaster." },
+    { year: "1869", kind: "name", title: "The first \"Black Friday\" is a market crash", text: "On September 24, Jay Gould and James Fisk's attempt to corner the gold market fails and gold prices crash." },
     { year: "1924", kind: "retail", title: "Macy's parade starts the season", text: "Macy's first Thanksgiving parade ends with Santa Claus, a signal that Christmas shopping can begin." },
     { year: "1939", kind: "retail", title: "\"Franksgiving\"", text: "Roosevelt moves Thanksgiving a week earlier to give stores a longer holiday season. In 1941 Congress sets it as the fourth Thursday of November." },
-    { year: "1961", kind: "name", title: "Philadelphia's crowd day", text: "Philadelphia police already call the day \"Black Friday\" because of its crowds and traffic. Merchants try to rename it \"Big Friday\" and fail. The name first appears in print in 1966." },
+    { year: "1961", kind: "name", title: "\"Big Friday\" flops in Philadelphia", text: "Downtown merchants dislike police calling the jammed post-Thanksgiving shopping day \"Black Friday\" and try to rename it \"Big Friday.\" Nobody uses it." },
     { year: "1980s", kind: "name", title: "The \"in the black\" story", text: "The name spreads nationwide along with a friendlier explanation: it's the day stores start making a profit." },
-    { year: "2005", kind: "online", title: "Cyber Monday gets its name", text: "Shop.org, part of the NRF, coins \"Cyber Monday\" for the jump in online orders when people returned to fast office internet." },
+    { year: "2005", kind: "online", title: "Cyber Monday gets its name", text: "The National Retail Federation coins \"Cyber Monday\" for the jump in online orders when people returned to fast office internet." },
     { year: "2008", kind: "retail", title: "A deadly doorbuster", text: "A Walmart worker on Long Island is killed when a crowd rushes in at opening time. Store safety for doorbuster sales becomes a national issue." },
     { year: "2011", kind: "retail", title: "Black Friday starts on Thursday", text: "Big chains open at midnight, and soon on Thanksgiving evening itself. Critics call it \"Gray Thursday\"." },
     { year: "2015", kind: "retail", title: "#OptOutside", text: "REI closes on Black Friday and pays staff to go outdoors. The same year, Amazon launches Prime Day in July." },
-    { year: "2020", kind: "online", title: "The pandemic moves shopping online", text: "Walmart and Target close on Thanksgiving, and most never reopen that day. Online Black Friday sales jump 21.6% to $9.0B." },
+    { year: "2020", kind: "online", title: "The pandemic moves shopping online", text: "Walmart, Target, and other big chains close on Thanksgiving, and most never reopen that day. Online Black Friday sales jump 21.6% to $9.0B." },
     { year: "2021", kind: "online", title: "The first online dip", text: "Online Black Friday sales fall for the first time ($8.9B) as deals spread across all of November." },
-    { year: "2025", kind: "online", title: "Records everywhere", text: "202.9M shoppers over Thanksgiving weekend, a $1T+ holiday season, and a $14.25B Cyber Monday." },
+    { year: "2025–26", kind: "online", title: "Online highs, longer season", text: "Thanksgiving weekend draws a record 202.9M US shoppers in 2025, and Black Friday online spending reaches $13.1B in 2026 as Cyber Monday stays ahead." },
   ],
 
-  // NRF Nov–Dec holiday retail sales, $B, as first reported. 2025: 4.1% growth on NRF's revised 2024 base.
+  // NRF Nov–Dec holiday retail sales, $B. 2015–2024 as first reported; 2025 is NRF's final Census-based total (+3.1% over revised 2024); 2026 is NRF's Oct 2026 forecast (+4.2%).
   season: {
-    years: ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
-    values: [626.1, 658.3, 691.9, 707.5, 730.2, 789.4, 886.7, 936.3, 964.4, 994.1, 1016],
+    years: ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"],
+    values: [626.1, 658.3, 691.9, 707.5, 730.2, 789.4, 886.7, 936.3, 964.4, 994.1, 972, 1013],
+    forecastFrom: 11,
   },
 
   // NRF / Prosper: people who shopped Thanksgiving Day through Cyber Monday, millions
@@ -29,18 +30,18 @@ const DATA = {
     values: [174.0, 165.8, 189.6, 186.4, 179.8, 196.7, 200.4, 197.0, 202.9],
   },
 
-  // Adobe Analytics US online spending, $B. 2026 = Adobe forecast (Sept 2026).
+  // Adobe Analytics US online spending, $B. 2026 Black Friday is actual ($13.1B); 2026 Cyber Monday is Adobe forecast ($15.1B).
   bfcm: {
     years: ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"],
-    bf: [5.03, 6.22, 7.4, 9.0, 8.9, 9.12, 9.8, 10.8, 11.8, 12.9],
-    cm: [6.59, 7.9, 9.4, 10.8, 10.7, 11.3, 12.4, 13.3, 14.25, 15.0],
-    forecastFrom: 9,
+    bf: [5.03, 6.22, 7.4, 9.0, 8.9, 9.12, 9.8, 10.8, 11.8, 13.1],
+    cm: [6.59, 7.9, 9.4, 10.8, 10.7, 11.3, 12.4, 13.3, 14.25, 15.1],
+    cmForecastFrom: 9,
   },
 
   h2h: [
-    { label: "Online spending", unit: "$B", bf: 11.8, cm: 14.25, fmt: (v) => `$${v}B` },
-    { label: "People shopping online", unit: "M", bf: 85.7, cm: 75.9, fmt: (v) => `${v}M` },
-    { label: "Growth in online spending vs 2024", unit: "%", bf: 9.1, cm: 7.1, fmt: (v) => `+${v}%` },
+    { label: "Online spending (Adobe)", unit: "$B", bf: 11.8, cm: 14.25, fmt: (v) => `$${v}B` },
+    { label: "People shopping online (NRF / Prosper)", unit: "M", bf: 85.7, cm: 75.9, fmt: (v) => `${v}M` },
+    { label: "Online spending growth vs. 2024 (Adobe)", unit: "%", bf: 9.1, cm: 7.1, fmt: (v) => `+${v}%` },
   ],
 
   cyberWeek: [
@@ -51,14 +52,14 @@ const DATA = {
   ],
 
   global: [
-    { name: "Singles' Day (Double 11)", place: "China", group: "cn", total: 238, days: 36, scope: "Oct 7 – Nov 11 · all online platforms · Syntun (¥1.695T)" },
-    { name: "Black Friday, worldwide", place: "Global", group: "other", total: 79, days: 1, scope: "1 day · online, all countries · Salesforce" },
-    { name: "Cyber Week", place: "United States", group: "us", total: 44.2, days: 5, scope: "Thanksgiving – Cyber Monday · online · Adobe" },
-    { name: "Prime Day", place: "United States", group: "us", total: 24.1, days: 4, scope: "July 8–11 · online, all US retailers · Adobe" },
-    { name: "Cyber Monday", place: "United States", group: "us", total: 14.25, days: 1, scope: "1 day · online · Adobe" },
-    { name: "El Buen Fin", place: "Mexico", group: "other", total: 11.9, days: 5, scope: "Nov 13–17 · stores + online · Secretaría de Economía (MX$219.2B)" },
-    { name: "Black Friday", place: "United States", group: "us", total: 11.8, days: 1, scope: "1 day · online · Adobe" },
-    { name: "Black Friday", place: "United Kingdom", group: "other", total: 1.5, days: 1, scope: "1 day · online · Adobe (£1.16B)" },
+    { name: "Singles' Day (Double 11)", place: "China", group: "cn", total: 238, days: 36, channel: "online, all platforms", scope: "Oct 7 – Nov 11 · all online platforms · research firm Syntun (CN¥1.695T)" },
+    { name: "Black Friday, worldwide", place: "Global", group: "other", total: 79, days: 1, channel: "online, all countries", scope: "1 day · online, all countries · Salesforce" },
+    { name: "Cyber Week", place: "United States", group: "us", total: 44.2, days: 5, channel: "online", scope: "Thanksgiving – Cyber Monday · online · Adobe" },
+    { name: "Prime Day", place: "United States", group: "us", total: 24.1, days: 4, channel: "online, all US retailers", scope: "July 8–11 · online, all US retailers · Adobe" },
+    { name: "Cyber Monday", place: "United States", group: "us", total: 14.25, days: 1, channel: "online", scope: "1 day · online · Adobe" },
+    { name: "El Buen Fin", place: "Mexico", group: "other", total: 11.9, days: 5, channel: "stores + online", scope: "Nov 13–17 · stores + online · Mexico's Economy Ministry (MX$219.2B)" },
+    { name: "Black Friday", place: "United States", group: "us", total: 11.8, days: 1, channel: "online", scope: "1 day · online · Adobe" },
+    { name: "Black Friday", place: "United Kingdom", group: "other", total: 1.53, days: 1, channel: "online", scope: "1 day · online · Adobe (£1.16B)" },
   ],
 
   // Alibaba-reported Singles' Day GMV ($B); 2020+ is an 11-day event; not disclosed after 2021.
@@ -75,22 +76,22 @@ const DATA = {
     { year: "2011", items: [{ t: "El Buen Fin", s: "Mexico", k: "local" }] },
     { year: "2012", items: [{ t: "Click Frenzy", s: "Australia", k: "local" }] },
     { year: "2014", items: [{ t: "White Friday", s: "Gulf states", k: "local" }, { t: "Big Billion Days", s: "India", k: "local" }] },
-    { year: "2015", items: [{ t: "Prime Day", s: "Amazon, global", k: "local" }, { t: "Korea Sale Festa", s: "South Korea", k: "local" }] },
+    { year: "2015", items: [{ t: "Prime Day", s: "Amazon, global", k: "local" }, { t: "Korea Black Friday", s: "South Korea (now Sale Festa)", k: "local" }] },
     { year: "2016", items: [{ t: "Black Friday", s: "Japan (Aeon)", k: "bf" }] },
   ],
 
   countries: [
-    { code: "CN", country: "China", event: "Singles' Day · 11.11", when: "Oct – Nov 11", text: "Alibaba started it in 2009 as a day for single people, a kind of anti-Valentine's Day. It is now the largest shopping event in the world." },
-    { code: "MX", country: "Mexico", event: "El Buen Fin", when: "Mid-Nov", text: "The government and business groups started it in 2011 and timed it to the Revolution Day long weekend. Sales reached MX$219B in 2025." },
-    { code: "GB", country: "United Kingdom", event: "Black Friday + Boxing Day", when: "Late Nov · Dec 26", text: "Amazon brought Black Friday to the UK in 2010. Boxing Day was the big sales day before that, and it still drew over £500M online in 2025." },
-    { code: "CA", country: "Canada", event: "Boxing Day", when: "Dec 26", text: "Retailers adopted Black Friday around 2008–2012 so that shoppers wouldn't drive to US stores while the loonie was near par with the dollar." },
+    { code: "CN", country: "China", event: "Singles' Day · 11.11", when: "Oct – Nov 11", text: "Chinese college students started 11.11 in 1993 as an anti-Valentine's Day; Alibaba turned it into a shopping festival in 2009. It is now the largest sales event in the world." },
+    { code: "MX", country: "Mexico", event: "El Buen Fin", when: "Mid-Nov", text: "The government and business groups started it in 2011 and timed it to the Revolution Day long weekend. Sales reached $11.9B (MX$219.2B) in 2025." },
+    { code: "GB", country: "United Kingdom", event: "Black Friday · Boxing Day", when: "Late Nov · Dec 26", text: "Amazon brought Black Friday to the UK in 2010. Boxing Day was the big sales day before that, and it still drew over $660M (£500M) online in 2025." },
+    { code: "CA", country: "Canada", event: "Black Friday · Boxing Day", when: "Late Nov · Dec 26", text: "Retailers adopted Black Friday around 2008–2012 so shoppers wouldn't drive to US stores when the Canadian and US dollars were worth about the same." },
     { code: "AE", country: "Gulf states", event: "White Friday", when: "Late Nov", text: "Friday is the holy day of the week, so Souq.com (now Amazon) called it \"White Friday\" in 2014. Other retailers call it \"Yellow\" or \"Blue\" Friday." },
     { code: "BR", country: "Brazil", event: "Black Friday", when: "Late Nov", text: "Arrived in 2010. Shoppers call it \"Black Fraude\" because some stores raise prices before \"discounting\" them." },
-    { code: "IN", country: "India", event: "Diwali festival sales", when: "Sep – Nov", text: "Flipkart's Big Billion Days (2014) and Amazon's Great Indian Festival run in the weeks before Diwali, India's biggest gift-buying season." },
-    { code: "KR", country: "South Korea", event: "Korea Sale Festa", when: "November", text: "A government-backed sale that started in 2015 as \"Korea Black Friday\" and was renamed in 2016." },
-    { code: "JP", country: "Japan", event: "Black Friday · Fukubukuro", when: "Nov · Jan 1", text: "Black Friday spread after Aeon held one in 2016. The older tradition is New Year \"lucky bags\" (fukubukuro) filled with surprise items." },
+    { code: "IN", country: "India", event: "Diwali festival sales", when: "Sep–Nov", text: "Flipkart's Big Billion Days (2014) and Amazon's Great Indian Festival run in the weeks before Diwali, India's biggest gift-buying season." },
+    { code: "KR", country: "South Korea", event: "Korea Sale Festa", when: "Nov", text: "A government-backed sale that started in 2015 as \"Korea Black Friday\" and was renamed in 2016." },
+    { code: "JP", country: "Japan", event: "Black Friday · Fukubukuro", when: "Nov · Jan 1", text: "Black Friday spread after retail chain Aeon held one in 2016. The older tradition is New Year \"lucky bags\" (fukubukuro) filled with surprise items." },
     { code: "AU", country: "Australia", event: "Click Frenzy · Boxing Day", when: "Nov · Dec 26", text: "Click Frenzy (2012) was an online-only sale. Black Friday has since become the bigger event." },
-    { code: "FR", country: "France & Europe", event: "Green Friday", when: "Late Nov", text: "Some shops close or donate to charity instead. The idea goes back to Buy Nothing Day, which started in Canada in 1992." },
+    { code: "FR", country: "France & Europe", event: "Green Friday", when: "Late Nov", text: "Instead of running Black Friday sales, some shops close or donate proceeds to charity. The idea goes back to Buy Nothing Day, which started in Canada in 1992." },
   ],
 };
 
@@ -120,15 +121,22 @@ function niceTicks(min, max, count = 4) {
 
 const money = (v) => {
   if (v == null) return "—";
-  if (v >= 1000) return `$${(v / 1000).toFixed(2).replace(/0$/, "")}T`;
+  if (v >= 1000) return `$${+(v / 1000).toFixed(2)}T`;
   if (v >= 100) return `$${Math.round(v)}B`;
-  if (v >= 10) return `$${+v.toFixed(2)}B`;
   if (v >= 1) return `$${+v.toFixed(2)}B`;
   return `$${Math.round(v * 1000)}M`;
 };
 
-/* ---------------- tooltip ---------------- */
+/* ---------------- tooltip & keyboard announcements ---------------- */
 const tip = $("#tip");
+const srStatus = $("#sr-status");
+function announce(text) {
+  if (!srStatus) return;
+  srStatus.textContent = "";
+  requestAnimationFrame(() => {
+    srStatus.textContent = text;
+  });
+}
 function showTip(html, x, y) {
   tip.innerHTML = html;
   tip.hidden = false;
@@ -189,6 +197,14 @@ function xyChart(el, cfg) {
       t.textContent = cfg.ref.label;
     }
 
+    // vertical series break divider
+    if (cfg.seriesBreak) {
+      const bx = m.left + step * cfg.seriesBreak.before;
+      svgEl("line", { class: "crosshair", x1: bx, x2: bx, y1: m.top, y2: m.top + ih }, svg);
+      const t = svgEl("text", { class: "ref-label", x: bx - 5, y: m.top + 11, "text-anchor": "end" }, svg);
+      t.textContent = cfg.seriesBreak.label;
+    }
+
     // annotation bracket
     for (const a of cfg.annotations || []) {
       const x1 = cx(a.from) - step / 2 + 3;
@@ -214,10 +230,13 @@ function xyChart(el, cfg) {
         const base = y(min);
         const r = Math.min(4, bw / 2, base - top);
         const d = `M${x},${base} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${base} Z`;
+        const fc = i >= (s.forecastFrom ?? Infinity);
         const color = s.highlight?.includes(i) ? s.highlightColor : s.color;
-        barEls[i] = svgEl("path", { d, class: "bar", style: `fill:${color}` }, marks);
+        const style = fc ? `fill:var(--card);stroke:${color};stroke-width:2;stroke-dasharray:4 3` : `fill:${color}`;
+        barEls[i] = svgEl("path", { d, class: "bar", style }, marks);
       });
       for (const i of s.labelAt || []) {
+        if (s.labelMinWidth && W < s.labelMinWidth) continue;
         const t = svgEl("text", { class: "dlabel", x: cx(i), y: y(s.values[i]) - 7, "text-anchor": "middle" }, marks);
         t.textContent = s.labelFmt ? s.labelFmt(s.values[i], i) : cfg.fmt(s.values[i]);
       }
@@ -252,13 +271,11 @@ function xyChart(el, cfg) {
     }
 
     // hover layer
-    const hl = svgEl("circle", { r: 7, fill: "none", "stroke-width": 2, visibility: "hidden" }, svg);
     let active = -1;
-    const setActive = (i, clientX, clientY) => {
+    const setActive = (i, clientX, clientY, fromKeyboard = false) => {
       active = i;
       if (i < 0) {
         crosshair.setAttribute("visibility", "hidden");
-        hl.setAttribute("visibility", "hidden");
         el.classList.remove("is-hovering");
         barEls.forEach((b) => b && b.classList.remove("is-active"));
         hideTip();
@@ -271,14 +288,21 @@ function xyChart(el, cfg) {
         crosshair.setAttribute("x2", cx(i));
         crosshair.setAttribute("visibility", "visible");
       }
-      let html = `<strong>${cfg.categories[i]}${cfg.tipTitle ? cfg.tipTitle(i) : ""}</strong>`;
+      const title = `${cfg.categories[i]}${cfg.tipTitle ? cfg.tipTitle(i) : ""}`;
+      let html = `<strong>${title}</strong>`;
+      const parts = [title];
       for (const s of cfg.series) {
         const v = s.values[i];
-        html += tipRow(s.highlight?.includes(i) ? s.highlightColor : s.color, s.name, v == null ? (s.missing || "—") : cfg.fmt(v));
+        const formatted = v == null ? (s.missing || "—") : cfg.fmt(v);
+        html += tipRow(s.highlight?.includes(i) ? s.highlightColor : s.color, s.name, formatted);
+        parts.push(`${s.name}: ${formatted}`);
       }
       if (cfg.tipNote) {
         const note = cfg.tipNote(i);
-        if (note) html += `<div class="tip-note">${note}</div>`;
+        if (note) {
+          html += `<div class="tip-note">${note}</div>`;
+          parts.push(note);
+        }
       }
       if (clientX == null) {
         const r = svg.getBoundingClientRect();
@@ -286,6 +310,7 @@ function xyChart(el, cfg) {
         clientY = r.top + r.height * 0.35;
       }
       showTip(html, clientX, clientY);
+      if (fromKeyboard) announce(parts.join(". "));
     };
     cfg.categories.forEach((_, i) => {
       const hit = svgEl("rect", { class: "hit", x: m.left + step * i, y: m.top, width: step, height: ih }, svg);
@@ -296,11 +321,11 @@ function xyChart(el, cfg) {
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
         const next = active < 0 ? n - 1 : Math.min(n - 1, Math.max(0, active + (e.key === "ArrowRight" ? 1 : -1)));
-        setActive(next);
+        setActive(next, null, null, true);
       } else if (e.key === "Escape") setActive(-1);
     });
     svg.addEventListener("focus", () => {
-      if (svg.matches(":focus-visible")) setActive(n - 1);
+      if (svg.matches(":focus-visible")) setActive(n - 1, null, null, true);
     });
     svg.addEventListener("blur", () => setActive(-1));
   };
@@ -308,11 +333,11 @@ function xyChart(el, cfg) {
 }
 
 /* ---------------- tables ---------------- */
-function table(key, head, rows) {
+function table(key, caption, head, rows) {
   const host = document.querySelector(`[data-table="${key}"]`);
   if (!host) return;
   host.className = "table-wrap";
-  host.innerHTML = `<table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows
+  host.innerHTML = `<table><caption class="sr-only">${caption}</caption><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows
     .map((r) => `<tr>${r.map((c, k) => (k ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join("")}</tr>`)
     .join("")}</tbody></table>`;
 }
@@ -335,13 +360,13 @@ function renderTimeline() {
 /* ---------------- nested squares ---------------- */
 function renderNest() {
   const items = [
-    { name: "Holiday retail sales", sub: "Nov–Dec, stores + online (NRF)", value: 1016, show: "$1.0T+", fill: "var(--nest-1)", share: "About $16.7B a day for 61 days" },
-    { name: "Online holiday sales", sub: "Nov–Dec (Adobe)", value: 257.8, show: "$257.8B", fill: "var(--nest-2)", share: "About 1 in 4 holiday dollars" },
-    { name: "Cyber Week", sub: "Thanksgiving – Cyber Monday, online", value: 44.2, show: "$44.2B", fill: "var(--nest-3)", share: "17% of online holiday sales in 5 of 61 days" },
-    { name: "Black Friday", sub: "One day, online", value: 11.8, show: "$11.8B", fill: "var(--nest-4)", share: "4.6% of online holiday sales; 1.2% of all holiday sales" },
+    { name: "Holiday retail sales", sub: "Nov–Dec, stores + online (NRF)", value: 972, show: "$972B", fill: "var(--nest-1)", share: "About $15.9B a day for 61 days" },
+    { name: "Online holiday sales", sub: "Nov–Dec (Adobe)", value: 257.8, show: "$257.8B", fill: "var(--nest-2)", share: "About 26.5% of holiday retail—just over 1 in 4 dollars" },
+    { name: "Cyber Week", sub: "Thanksgiving – Cyber Monday, online (Adobe)", value: 44.2, show: "$44.2B", fill: "var(--nest-3)", share: "17.1% of online holiday sales in 5 of 61 days" },
+    { name: "Black Friday", sub: "One day, online (Adobe)", value: 11.8, show: "$11.8B", fill: "var(--nest-4)", share: "4.6% of online holiday sales; 1.2% of all holiday sales" },
   ];
   const S = 400;
-  const svg = svgEl("svg", { viewBox: `-2 -2 ${S + 4} ${S + 4}`, role: "img", "aria-label": "Nested squares: holiday retail $1.0T contains online $257.8B, which contains Cyber Week $44.2B, which contains Black Friday online $11.8B." });
+  const svg = svgEl("svg", { viewBox: `-2 -2 ${S + 4} ${S + 4}`, role: "img", "aria-label": "Nested squares: 2025 holiday retail $972B contains online $257.8B, which contains Cyber Week $44.2B, which contains Black Friday online $11.8B." });
   items.forEach((it) => {
     const side = S * Math.sqrt(it.value / items[0].value);
     it.side = side;
@@ -356,14 +381,16 @@ function renderNest() {
     const t = svgEl("text", { x, y: yy, "text-anchor": anchor, class: cls, style: "pointer-events:none" }, svg);
     t.textContent = text;
   };
-  label(16, 34, "$1.0T+ holiday retail", "nest-l nest-l-1");
-  label(14, S - items[1].side + 28, "$258B online", "nest-l nest-l-2");
-  label(8, S - items[2].side + 20, "$44.2B", "nest-l nest-l-3 nest-l-sm");
-  // Black Friday: label outside to the right, with a leader line
+  label(16, 34, "$972B holiday retail", "nest-l nest-l-1");
+  label(14, S - items[1].side + 28, "$257.8B online", "nest-l nest-l-2");
+  label(8, S - items[2].side + 19, "$44.2B", "nest-l nest-l-3 nest-l-sm");
+  label(8, S - items[2].side + 33, "Cyber Week", "nest-l nest-l-3 nest-l-xs");
+  // Black Friday: two-line callout tucked cleanly inside the $257.8B square
   const bf = items[3].side;
   const cw = items[2].side;
-  svgEl("path", { d: `M${bf},${S - bf / 2} H${cw + 14}`, style: "stroke:var(--nest-4);pointer-events:none", "stroke-width": 2 }, svg);
-  label(cw + 18, S - bf / 2 + 5, "$11.8B Black Friday", "nest-l nest-l-2 nest-l-sm");
+  svgEl("path", { d: `M${bf},${S - bf / 2} H${cw + 12}`, style: "stroke:var(--ink);pointer-events:none", "stroke-width": 2 }, svg);
+  label(cw + 16, S - bf / 2 - 2, "$11.8B", "nest-l nest-l-sm");
+  label(cw + 16, S - bf / 2 + 13, "Black Friday", "nest-l nest-l-xs");
   $("#nest").appendChild(svg);
 
   $("#nest-legend").innerHTML = items
@@ -379,11 +406,11 @@ function renderNest() {
 /* ---------------- head to head ---------------- */
 function renderH2H() {
   const host = $("#h2h");
-  let html = `<div class="h2h-head"><span>Black Friday</span><span>Cyber Monday</span></div>`;
+  let html = `<div class="h2h-head" aria-hidden="true"><span>Black Friday</span><span>Cyber Monday</span></div>`;
   for (const r of DATA.h2h) {
     const mx = Math.max(r.bf, r.cm);
     const side = (cls, v, name) =>
-      `<div class="h2h-side ${cls}" title="${name}: ${r.fmt(v)}"><span class="h2h-bar" style="width:calc(${v / mx} * (100% - 74px))"></span><span class="h2h-val">${r.fmt(v)}</span></div>`;
+      `<div class="h2h-side ${cls}" title="${name}: ${r.fmt(v)}"><span class="h2h-bar" style="width:calc(${v / mx} * (100% - 74px))"></span><span class="h2h-val"><span class="sr-only">${name}: </span>${r.fmt(v)}</span></div>`;
     html += `<div><div class="h2h-row-label">${r.label}</div><div class="h2h-bars">${side("left", r.bf, "Black Friday")}${side("right", r.cm, "Cyber Monday")}</div></div>`;
   }
   host.innerHTML = html;
@@ -395,14 +422,16 @@ function renderStack() {
   const segs = DATA.cyberWeek
     .map(
       (d) =>
-        `<div class="stack-seg" tabindex="0" style="flex:${d.value} 1 0;background:${d.color}" data-day="${d.day}" data-val="${d.value}" data-approx="${!!d.approx}" aria-label="${d.day}: ${d.approx ? "about " : ""}$${d.value}B"></div>`,
+        `<div class="stack-seg" role="img" tabindex="0" style="flex:${d.value} 1 0;background:${d.color}" data-day="${d.day}" data-val="${d.value}" data-approx="${!!d.approx}" aria-label="${d.day}: ${d.approx ? "about " : ""}$${d.value}B"></div>`,
     )
     .join("");
   const labels = DATA.cyberWeek
-    .map((d) => `<div style="flex:${d.value} 1 0"><b>${d.approx ? "≈" : ""}$${d.approx ? d.value.toFixed(1) : d.value}B</b><span>${d.day}</span></div>`)
+    .map(
+      (d) =>
+        `<div><b>${d.approx ? "≈" : ""}$${d.value}B</b><span><i class="sw" style="background:${d.color}" aria-hidden="true"></i>${d.day}</span></div>`,
+    )
     .join("");
-  $("#stack").innerHTML = `<div class="stack-bar">${segs}</div><div class="stack-labels">${labels}</div>
-    <div class="stack-total"><b>$${total.toFixed(1)}B</b> US online spending in five days, up 7.7% on 2024</div>`;
+  $("#stack").innerHTML = `<div class="stack-bar">${segs}</div><div class="stack-labels">${labels}</div>`;
   $("#stack").querySelectorAll(".stack-seg").forEach((seg) => {
     const html = () => {
       const v = +seg.dataset.val;
@@ -428,7 +457,7 @@ function renderGlobal(mode = "total") {
   host.innerHTML = rows
     .map(
       (d, i) => `<div class="hb-row" data-group="${d.group}" data-i="${i}">
-        <div class="hb-name">${d.name} <span class="hb-sub">${d.place} · ${d.days === 1 ? "1 day" : `${d.days} days`}</span></div>
+        <div class="hb-name">${d.name} <span class="hb-sub">${d.place} · ${d.days === 1 ? "1 day" : `${d.days} days`} · ${d.channel}</span></div>
         <div class="hb-track"><span class="hb-bar" style="width:0"></span><span class="hb-val">${money(d.v)}${mode === "day" ? " / day" : ""}</span></div>
       </div>`,
     )
@@ -462,28 +491,30 @@ function setupGlobal() {
   const legend = document.createElement("div");
   legend.className = "legend hb-legend";
   legend.setAttribute("aria-hidden", "true");
-  legend.innerHTML = `<span><i class="sw sw-1"></i>United States</span><span><i class="sw sw-2"></i>China</span><span><i class="sw" style="background:var(--s-neutral)"></i>Elsewhere</span>`;
+  legend.innerHTML = `<span><i class="sw sw-1"></i>United States</span><span><i class="sw sw-2"></i>China</span><span><i class="sw" style="background:var(--s-neutral)"></i>Global / Other</span>`;
   $("#hbars").before(legend);
   renderGlobal("total");
   document.querySelectorAll(".seg button").forEach((btn) =>
     btn.addEventListener("click", () => {
       document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       renderGlobal(btn.dataset.mode);
+      announce(btn.dataset.mode === "day" ? "Sorted by per-day spending" : "Sorted by event total");
     }),
   );
 }
 
 /* ---------------- births strip ---------------- */
 function renderBirths() {
+  const kindLabel = { bf: "Black Friday or Cyber Monday", local: "New rival sales event" };
   const cols = DATA.births
     .map(
       (b) => `<div class="b-col has"><span class="b-year">${b.year}</span>${b.items
-        .map((it) => `<span class="b-chip" data-kind="${it.k}">${it.t}<small>${it.s}</small></span>`)
+        .map((it) => `<span class="b-chip" data-kind="${it.k}">${it.t}<small>${it.s}</small><span class="sr-only"> (${kindLabel[it.k]})</span></span>`)
         .join("")}</div>`,
     )
     .join("");
   $("#births").innerHTML = `<div class="births-axis" style="--cols:${DATA.births.length}">${cols}</div>
-    <div class="legend births-legend" aria-hidden="true"><span><i class="sw sw-chip-bf"></i>Black Friday / Cyber Monday adopted</span><span><i class="sw sw-chip-local"></i>A new local sales event</span></div>`;
+    <div class="legend births-legend" aria-hidden="true"><span><i class="sw sw-chip-bf"></i>Black Friday / Cyber Monday</span><span><i class="sw sw-chip-local"></i>New rival sales event</span></div>`;
 }
 
 /* ---------------- countries ---------------- */
@@ -491,8 +522,8 @@ function renderCountries() {
   $("#countries").innerHTML = DATA.countries
     .map(
       (c) => `<article class="country">
-        <div class="country-top"><span class="country-code">${c.code}</span><span class="country-when">${c.when}</span></div>
-        <span class="country-name">${c.country}</span>
+        <div class="country-top"><span class="country-code" aria-hidden="true">${c.code}</span><span class="country-when">${c.when}</span></div>
+        <h4 class="country-name">${c.country}</h4>
         <span class="country-event">${c.event}</span>
         <p>${c.text}</p>
       </article>`,
@@ -504,68 +535,116 @@ function renderCountries() {
 function renderCharts() {
   const s = DATA.season;
   xyChart($("#chart-season"), {
-    aria: "Column chart of US holiday retail sales from 2015 to 2025, rising from $626 billion to over $1 trillion.",
+    aria: "Column chart of US holiday retail sales from 2015 to 2026 forecast. Sales reached $972 billion in 2025 on revised Census data (+3.1% vs. revised 2024) and are forecast to reach $1.01 trillion in 2026.",
     categories: s.years,
-    y: { max: 1100, ticks: 4, fmt: (v) => (v >= 1000 ? `$${v / 1000}T` : `$${v}B`) },
+    y: { max: 1100, ticks: 5, fmt: (v) => (v === 0 ? "$0" : v >= 1000 ? `$${v / 1000}T` : `$${v}B`) },
     fmt: (v) => money(v),
     ref: { value: 1000, label: "$1 trillion" },
+    seriesBreak: { before: 10, label: "Census revision" },
     series: [
-      { name: "Holiday sales", type: "bar", color: "var(--s1)", values: s.values, highlight: [10], highlightColor: "var(--s2)", labelAt: [0], labelFmt: (v) => money(v) },
+      { name: "Holiday sales", type: "bar", color: "var(--s1)", values: s.values, highlight: [11], highlightColor: "var(--s2)", forecastFrom: s.forecastFrom, labelAt: [0, 11], labelFmt: (v) => money(v) },
     ],
-    tipNote: (i) => (i === 10 ? "Estimate: NRF reported 4.1% growth to just over $1T" : i === 5 ? "Pandemic year: online sales surged" : null),
+    tipTitle: (i) => (i === s.forecastFrom ? " (forecast)" : ""),
+    tipNote: (i) =>
+      i === 5
+        ? "Pandemic year: online sales surged"
+        : i === 9
+          ? "First-reported total; Census later revised earlier years lower"
+          : i === 10
+            ? "Final Census-based total (+3.1% vs. revised 2024)"
+            : i === 11
+              ? "NRF forecast (+4.2%, $1.013T), projected first $1T holiday season"
+              : null,
   });
-  table("season", ["Year", "Holiday sales"], s.years.map((y, i) => [y, money(s.values[i]) + (i === 10 ? " (est.)" : "")]));
+  table(
+    "season",
+    "US holiday retail sales, November through December (2015–2026)",
+    ["Year", "Holiday sales", "Note"],
+    s.years.map((y, i) => [
+      y,
+      i === 11 ? "$1.013T" : money(s.values[i]),
+      i === 9
+        ? "First-reported (pre-Census revision)"
+        : i === 10
+          ? "Final Census-based (+3.1% vs. revised 2024)"
+          : i === 11
+            ? "NRF forecast (+4.2%)"
+            : "—",
+    ]),
+  );
 
   const sh = DATA.shoppers;
   xyChart($("#chart-shoppers"), {
-    aria: "Line chart of Thanksgiving weekend shoppers from 2017 to 2025, from 174 million to a record 202.9 million.",
+    aria: "Line chart of US Thanksgiving weekend shoppers from 2017 to 2025, from 174.0 million to a record 202.9 million since five-day tracking began in 2017.",
     categories: sh.years,
     y: { min: 140, max: 210, ticks: 4, fmt: (v) => `${v}M` },
     fmt: (v) => `${v.toFixed(1)}M`,
     rightPad: 60,
     endLabels: true,
     series: [{ name: "Shoppers", type: "line", color: "var(--s1)", values: sh.values }],
-    tipNote: (i) => (i === 3 ? "Many stores closed or limited crowds" : i === 8 ? "Record, beating 200.4M in 2023" : null),
+    tipNote: (i) => (i === 3 ? "Many stores closed or limited crowds" : i === 8 ? "Highest since 5-day tracking began in 2017 (prev. 200.4M in 2023)" : null),
   });
-  table("shoppers", ["Year", "Shoppers"], sh.years.map((y, i) => [y, `${sh.values[i]}M`]));
+  table(
+    "shoppers",
+    "US Thanksgiving weekend shoppers, 2017–2025",
+    ["Year", "Shoppers"],
+    sh.years.map((y, i) => [y, `${sh.values[i].toFixed(1)}M`]),
+  );
 
   const b = DATA.bfcm;
   xyChart($("#chart-bfcm"), {
-    aria: "Line chart of US online spending on Black Friday and Cyber Monday, 2017 to 2026 forecast. Cyber Monday is higher every year, $14.25 billion versus $11.8 billion in 2025.",
+    aria: "Line chart of US online spending on Black Friday and Cyber Monday, 2017 to 2026. Cyber Monday is higher every year: $14.25 billion versus $11.8 billion in 2025; Black Friday 2026 reached $13.1 billion while Cyber Monday 2026 is forecast at $15.1 billion.",
     categories: b.years,
-    y: { max: 16, ticks: 4, fmt: (v) => `$${v}B` },
+    y: { max: 16, ticks: 4, fmt: (v) => (v === 0 ? "$0" : `$${v}B`) },
     fmt: (v) => money(v),
-    rightPad: 118,
+    rightPad: 62,
     endLabels: true,
     series: [
-      { name: "Black Friday", type: "line", color: "var(--s1)", values: b.bf, forecastFrom: b.forecastFrom, endLabel: (v) => `Black Friday ${money(v)}` },
-      { name: "Cyber Monday", type: "line", color: "var(--s2)", values: b.cm, forecastFrom: b.forecastFrom, endLabel: (v) => `Cyber Monday ${money(v)}+` },
+      { name: "Black Friday", type: "line", color: "var(--s1)", values: b.bf, endLabel: (v) => money(v) },
+      { name: "Cyber Monday", type: "line", color: "var(--s2)", values: b.cm, forecastFrom: b.cmForecastFrom, endLabel: (v) => money(v) },
     ],
-    tipTitle: (i) => (i === b.forecastFrom ? " (forecast)" : ""),
+    tipTitle: (i) => (i === b.cmForecastFrom ? " (Cyber Monday forecast)" : ""),
     tipNote: (i) =>
-      i === 3 ? "Pandemic: Black Friday +21.6%" : i === 4 ? "First-ever drop in online Black Friday sales" : i === 9 ? "Adobe forecast; Cyber Monday \"over $15B\"" : `Gap: Cyber Monday is ${money(b.cm[i] - b.bf[i])} higher`,
+      i === 3
+        ? "Pandemic: Black Friday +21.6%"
+        : i === 4
+          ? "First-ever drop in online Black Friday sales"
+          : i === 9
+            ? "Black Friday actual (+11.1%); Cyber Monday is Adobe's forecast (+6.2%)"
+            : `Gap: Cyber Monday is ${money(b.cm[i] - b.bf[i])} higher`,
   });
-  table("bfcm", ["Year", "Black Friday", "Cyber Monday"], b.years.map((y, i) => [y + (i === b.forecastFrom ? " (forecast)" : ""), money(b.bf[i]), money(b.cm[i])]));
+  table(
+    "bfcm",
+    "US online spending on Black Friday and Cyber Monday, 2017–2026",
+    ["Year", "Black Friday", "Cyber Monday"],
+    b.years.map((y, i) => [y, money(b.bf[i]), money(b.cm[i]) + (i === b.cmForecastFrom ? " (forecast)" : "")]),
+  );
 
   const a = DATA.alibaba;
   xyChart($("#chart-alibaba"), {
-    aria: "Columns for Alibaba Singles' Day sales from 2009 to 2021, reaching $84.5 billion, with a line for US Black Friday plus Cyber Monday online sales from 2017 to 2025, reaching $26 billion.",
+    aria: "Columns for Alibaba Singles' Day sales from 2009 to 2021, reaching $84.5 billion, with a line for US Black Friday plus Cyber Monday online sales from 2017 to 2025, reaching $26.05 billion.",
     categories: a.years,
-    y: { max: 100, ticks: 4, fmt: (v) => `$${v}B` },
+    y: { max: 100, ticks: 4, fmt: (v) => (v === 0 ? "$0" : `$${v}B`) },
     fmt: (v) => money(v),
-    rightPad: 54,
+    rightPad: 64,
     endLabels: true,
     annotations: [{ from: 11, to: 12, at: 93, text: "11-day event" }],
     series: [
-      { name: "Alibaba Singles' Day", type: "bar", color: "var(--s2)", values: a.ali, labelAt: [10], labelFmt: (v) => money(v), missing: "Not disclosed" },
-      { name: "US BF + CM online", type: "line", color: "var(--s1)", values: a.us, endLabel: (v) => money(v) },
+      { name: "Alibaba Singles' Day", type: "bar", color: "var(--s2)", values: a.ali, labelAt: [10, 12], labelMinWidth: 520, labelFmt: (v) => money(v), missing: "Not disclosed" },
+      { name: "US Black Friday + Cyber Monday", type: "line", color: "var(--s1)", values: a.us, endLabel: (v) => money(v) },
     ],
-    tipNote: (i) => (i === 0 ? "The first 11.11: 27 merchants on Tmall" : i === 10 ? "Last single-day total: 2.3× the US pair" : i >= 11 && i <= 12 ? "Alibaba stretched the event to 11 days" : i > 12 ? "Alibaba no longer publishes a total" : null),
+    tipNote: (i) => (i === 0 ? "The first 11.11: 27 merchants on Alibaba's Tmall" : i === 10 ? "Last single-day total: 2.3× the US pair" : i >= 11 && i <= 12 ? "Alibaba stretched the event to 11 days" : i > 12 ? "Alibaba no longer publishes a total" : null),
   });
-  table("alibaba", ["Year", "Alibaba Singles' Day", "US BF + CM online"], a.years.map((y, i) => [y, a.ali[i] == null ? "Not disclosed" : money(a.ali[i]), money(a.us[i])]));
+  table(
+    "alibaba",
+    "Alibaba Singles' Day vs. US Black Friday and Cyber Monday online sales, 2009–2025",
+    ["Year", "Alibaba Singles' Day", "US Black Friday + Cyber Monday"],
+    a.years.map((y, i) => [y, a.ali[i] == null ? "Not disclosed" : money(a.ali[i]), money(a.us[i])]),
+  );
 
   table(
     "global",
+    "Biggest global shopping events in 2025",
     ["Event", "Days", "Total", "Per day", "Scope"],
     DATA.global.map((d) => [`${d.name} (${d.place})`, d.days, money(d.total), money(d.total / d.days), d.scope]),
   );

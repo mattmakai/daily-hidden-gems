@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="Charts on the history of Black Friday in the United States: how big it is next to Cyber Monday, Prime Day and the holiday season, and how other countries hold their own shopping days."
+      content="How Black Friday got its name, how US spending compares with Cyber Monday and the full holiday season, and how other countries run their own sales days."
     />
     <title>Black Friday, Charted</title>
     <link
@@ -24,10 +24,10 @@
     <script src="app.js" defer></script>
   </head>
   <body>
-    <a class="skip" href="#history">Skip to the history</a>
+    <a class="skip" href="#top">Skip to main content</a>
 
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="Back to top">
+      <a class="brand" href="#top">
         <span class="brand-tag" aria-hidden="true"></span>
         Black Friday, Charted
       </a>
@@ -38,58 +38,65 @@
         <a href="#world">World</a>
       </nav>
       <label class="switch">
-        <input type="checkbox" id="dark-mode" role="switch" />
+        <input type="checkbox" id="dark-mode" role="switch" aria-label="Dark mode" />
         <span class="switch-track" aria-hidden="true"></span>
         <span class="switch-label">Dark</span>
       </label>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
+      <noscript>
+        <p class="noscript-note">
+          JavaScript is disabled. Key figures and source notes are shown below,
+          while interactive charts, timelines, and data tables require JavaScript.
+        </p>
+      </noscript>
+
       <!-- HERO -->
       <section class="hero" aria-labelledby="title">
         <div class="wrap hero-grid">
           <div>
-            <p class="kicker">Friday, November 27, 2026 · the day after Thanksgiving</p>
+            <p class="kicker">Updated Nov 29, 2026 · Black Friday results are in; Cyber Monday is tomorrow</p>
             <h1 id="title">
               <span>Black</span>
               <span>Friday</span>
             </h1>
             <p class="lede">
-              It began as police slang for traffic jams in Philadelphia. Now it
-              opens a US holiday season worth more than <strong>$1 trillion</strong>,
-              and other countries have built their own versions.
+              Philadelphia police used the name for post-Thanksgiving traffic jams.
+              Today it anchors a US holiday season projected to cross
+              <strong>$1 trillion</strong>, and inspired rival sales worldwide.
             </p>
           </div>
           <svg class="tag" viewBox="0 0 220 300" aria-hidden="true">
             <path class="tag-body" d="M40 20h140l20 40v220H20V60z" />
             <circle class="tag-hole" cx="110" cy="58" r="13" />
             <path class="tag-string" d="M110 45 C 110 10, 160 0, 200 -10" />
-            <text class="tag-small" x="110" y="118" text-anchor="middle">THE DAY AFTER</text>
+            <text class="tag-small" x="110" y="118" text-anchor="middle">BLACK FRIDAY</text>
             <text class="tag-big" x="110" y="200" text-anchor="middle">SALE</text>
-            <text class="tag-small" x="110" y="238" text-anchor="middle">SINCE THE 1950s</text>
+            <text class="tag-small" x="110" y="238" text-anchor="middle">NOV 27, 2026</text>
           </svg>
         </div>
 
         <div class="wrap">
           <ul class="stats" aria-label="Headline numbers">
             <li>
-              <span class="stat-num">$1.0T+</span>
-              <span class="stat-label">US holiday retail sales, Nov–Dec 2025. The first season over $1 trillion</span>
-              <span class="stat-src">NRF</span>
+              <span class="stat-num">$972B</span>
+              <span class="stat-label">2025 US holiday retail sales, Nov–Dec (2026 forecast: $1.01T)</span>
+              <span class="stat-src">National Retail Federation</span>
             </li>
             <li>
               <span class="stat-num">202.9M</span>
-              <span class="stat-label">People who shopped Thanksgiving weekend 2025, a record</span>
-              <span class="stat-src">NRF / Prosper</span>
+              <span class="stat-label">2025 US shoppers over the five-day Thanksgiving weekend</span>
+              <span class="stat-src">NRF / Prosper survey</span>
             </li>
             <li>
-              <span class="stat-num">$11.8B</span>
-              <span class="stat-label">US online spending on Black Friday 2025, up 9.1%</span>
+              <span class="stat-num">$13.1B</span>
+              <span class="stat-label">2026 Black Friday US online sales, up 11.1% from 2025</span>
               <span class="stat-src">Adobe Analytics</span>
             </li>
             <li class="stat-hot">
               <span class="stat-num">$14.25B</span>
-              <span class="stat-label">Cyber Monday 2025, the biggest US online shopping day ever recorded</span>
+              <span class="stat-label">2025 Cyber Monday US online record (2026 forecast: $15.1B)</span>
               <span class="stat-src">Adobe Analytics</span>
             </li>
           </ul>
@@ -102,20 +109,19 @@
           <p class="eyebrow">01 · History</p>
           <h2 id="h-history">From a gold crash to a shopping holiday</h2>
           <p class="section-lede">
-            "Black Friday" meant disaster for about a century before it meant
-            bargains.
+            "Black Friday" meant disaster for a century before it meant bargains.
           </p>
 
           <div class="myth">
             <article class="myth-card">
-              <span class="myth-badge">Popular story</span>
-              <p>Stores ran at a loss ("in the red") all year and turned a profit ("in the black") the day after Thanksgiving.</p>
-              <span class="myth-note">Appeared in the 1980s, as retailers tried to give the name a positive meaning.</span>
+              <h3 class="myth-badge">Popular myth</h3>
+              <p><s>Stores ran at a loss ("in the red") all year and turned a profit ("in the black") the day after Thanksgiving.</s></p>
+              <span class="myth-note">Spread in the 1980s as retailers looked for a friendlier story.</span>
             </article>
             <article class="myth-card myth-true">
-              <span class="myth-badge">What happened</span>
-              <p>Philadelphia police in the 1950s–60s used it for the crowds and traffic jams on the day between Thanksgiving and the Army–Navy game.</p>
-              <span class="myth-note">Merchants disliked it and tried to rename the day "Big Friday" in 1961. It didn't catch on.</span>
+              <h3 class="myth-badge">What happened</h3>
+              <p>Philadelphia police used it by the early 1960s for the traffic jams and crowds between Thanksgiving and the Army–Navy football game.</p>
+              <span class="myth-note">A 1951 trade journal first used the term for workers calling in sick after Thanksgiving.</span>
             </article>
           </div>
 
@@ -129,14 +135,14 @@
           <p class="eyebrow">02 · Scale</p>
           <h2 id="h-scale">How big is it, really?</h2>
           <p class="section-lede">
-            Black Friday gets the headlines, but measured in dollars it is a small
-            share of the US holiday season.
+            Black Friday gets the headlines, but one day of online sales is a
+            tiny slice of the two-month US holiday season.
           </p>
 
           <figure class="card nest-card">
             <figcaption>
-              <h3>Each square is drawn to scale: US holiday season, 2025</h3>
-              <p>Square area is proportional to dollars spent.</p>
+              <h3>US holiday spending to scale, 2025</h3>
+              <p>Latest full season. Each square's area matches dollars spent; online squares use Adobe data and exclude in-store sales.</p>
             </figcaption>
             <div class="nest">
               <div class="nest-plot" id="nest"></div>
@@ -147,16 +153,16 @@
           <div class="grid-2">
             <figure class="card">
               <figcaption>
-                <h3>Holiday retail sales, Nov–Dec</h3>
-                <p>US, billions of dollars. Excludes cars, gas and restaurants.</p>
+                <h3>US holiday retail sales, Nov–Dec</h3>
+                <p>Billions of dollars, stores and online. 2025 uses revised Census data (+3.1% vs. revised 2024); dashed bar is NRF's 2026 forecast.</p>
               </figcaption>
               <div class="chart" id="chart-season"></div>
               <details class="table-view"><summary>View data table</summary><div data-table="season"></div></details>
             </figure>
             <figure class="card">
               <figcaption>
-                <h3>Shoppers, Thanksgiving Day through Cyber Monday</h3>
-                <p>US, millions of people who shopped in stores or online.</p>
+                <h3>Thanksgiving weekend shoppers</h3>
+                <p>US shoppers in stores or online, Thanksgiving Day through Cyber Monday. Axis starts at 140M.</p>
               </figcaption>
               <div class="chart" id="chart-shoppers"></div>
               <details class="table-view"><summary>View data table</summary><div data-table="shoppers"></div></details>
@@ -169,17 +175,17 @@
       <section id="cyber" class="section" aria-labelledby="h-cyber">
         <div class="wrap">
           <p class="eyebrow">03 · Cyber Monday</p>
-          <h2 id="h-cyber">The Monday that overtook the Friday</h2>
+          <h2 id="h-cyber">The Monday that outsells the Friday</h2>
           <p class="section-lede">
-            The NRF's Shop.org coined "Cyber Monday" in a 2005 press release.
-            Online, it now outsells Black Friday every year, but Black Friday
-            still brings in more people.
+            The National Retail Federation coined "Cyber Monday" in a 2005 press
+            release. It beats Black Friday in US online spending every year,
+            even though Black Friday draws more shoppers.
           </p>
 
           <figure class="card">
             <figcaption>
-              <h3>US online spending on the two days</h3>
-              <p>Billions of dollars. 2026 is Adobe's forecast, made in September.</p>
+              <h3>US online spending: Black Friday vs. Cyber Monday</h3>
+              <p>Billions of dollars. Black Friday 2026 is actual ($13.1B); Cyber Monday 2026 is Adobe's forecast ($15.1B).</p>
             </figcaption>
             <div class="legend" aria-hidden="true">
               <span><i class="sw sw-1"></i>Black Friday</span>
@@ -193,18 +199,18 @@
           <div class="grid-2">
             <figure class="card">
               <figcaption>
-                <h3>Head to head, 2025</h3>
-                <p>Each row is scaled to the larger of the two days.</p>
+                <h3>Black Friday vs. Cyber Monday, 2025 (US)</h3>
+                <p>Latest complete season.</p>
               </figcaption>
               <div class="h2h" id="h2h"></div>
             </figure>
             <figure class="card">
               <figcaption>
                 <h3>Cyber Week 2025: $44.2B in five days</h3>
-                <p>US online spending from Thanksgiving through Cyber Monday.</p>
+                <p>US online spending from Thanksgiving Day through Cyber Monday, up 7.7% from 2024.</p>
               </figcaption>
               <div class="stack" id="stack"></div>
-              <p class="note">The weekend total is the five-day total minus the three days Adobe reported separately.</p>
+              <p class="note">Sat + Sun is estimated by subtracting the three reported days from the five-day total.</p>
             </figure>
           </div>
         </div>
@@ -214,17 +220,17 @@
       <section id="world" class="section section-alt" aria-labelledby="h-world">
         <div class="wrap">
           <p class="eyebrow">04 · Around the world</p>
-          <h2 id="h-world">Every country has its own shopping day</h2>
+          <h2 id="h-world">Black Friday meets its global rivals</h2>
           <p class="section-lede">
-            Black Friday spread abroad after 2010, and many countries started
-            their own sales events around the same time.
+            Black Friday spread overseas around 2010, right as major markets
+            launched sales events of their own.
           </p>
 
           <figure class="card">
             <figcaption class="cap-row">
               <div>
-                <h3>The biggest sales events, 2025</h3>
-                <p>US dollars. Events last different lengths, so switch to a per-day view to compare them fairly.</p>
+                <h3>Biggest sales events, 2025</h3>
+                <p>US dollars. Events differ in length and channel (Mexico includes stores); switch to per-day view for daily averages. Global Black Friday and Cyber Week overlap with single-day bars.</p>
               </div>
               <div class="seg" role="group" aria-label="Measure">
                 <button type="button" aria-pressed="true" data-mode="total">Event total</button>
@@ -237,10 +243,10 @@
 
           <figure class="card">
             <figcaption>
-              <h3>Singles' Day passed America's two biggest online days</h3>
+              <h3>Singles' Day vs. US Black Friday + Cyber Monday</h3>
               <p>
-                Alibaba's 11.11 sales (gross merchandise volume) compared with US online Black Friday plus Cyber Monday, in billions of dollars.
-                Alibaba stopped publishing the total after 2021.
+                Alibaba's own 11.11 orders (including returns and cancellations) vs. US online Black Friday plus Cyber Monday, in billions of US dollars.
+                Alibaba stopped reporting totals after 2021; the $238B bar above combines all Chinese sites over 36 days.
               </p>
             </figcaption>
             <div class="legend" aria-hidden="true">
@@ -253,12 +259,13 @@
 
           <figure class="card">
             <figcaption>
-              <h3>When each event started</h3>
-              <p>Many of today's big sales events started between 2009 and 2016.</p>
+              <h3>When major sales events began</h3>
+              <p>Most major shopping events outside the US launched between 2009 and 2016.</p>
             </figcaption>
             <div class="births" id="births"></div>
           </figure>
 
+          <h3 class="countries-heading">How 11 markets run their sales</h3>
           <div class="countries" id="countries"></div>
         </div>
       </section>
@@ -266,34 +273,41 @@
 
     <footer class="footer">
       <div class="wrap">
-        <h2>Sources</h2>
+        <h2>Sources &amp; notes</h2>
         <p class="note">
-          Online figures from Adobe Analytics are US-only. Sources measure
-          different things (one day or a whole event, online only or all
-          channels), so compare the numbers with care. NRF revises its holiday
-          totals as Census data comes in; this page uses the figures it first
-          reported. Currency conversions use rates from November 2025
-          (¥7.12, MX$18.4 and £0.76 to the dollar).
+          Adobe Analytics tracks US online spending only. NRF holiday totals
+          cover US stores and online from Nov 1 – Dec 31, excluding auto dealers,
+          gas stations, and restaurants; NRF updates past years when the US
+          Census Bureau revises retail data (2025 rose 3.1% on that revised base,
+          and 2026 is forecast at $1.013 trillion). Year-over-year percentages
+          are as reported by Adobe and NRF from unrounded figures. Global events
+          differ in length, channel mix, and accounting (Alibaba's 11.11 figures
+          are gross merchandise volume, which can include returns and canceled
+          orders). Currency conversions use November 2025 rates (CN¥7.12,
+          MX$18.4, and £0.76 per US dollar).
         </p>
         <ul class="sources">
-          <li><a href="https://news.adobe.com/news/2025/12/adobe-cyber-monday-hits-record">Adobe: Cyber Monday hits record $14.25B (2025)</a></li>
-          <li><a href="https://techcrunch.com/2025/11/29/black-friday-sets-online-spending-record-of-11-8b-adobe-says">TechCrunch: Black Friday sets $11.8B online record</a></li>
-          <li><a href="https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record">Adobe 2026 holiday forecast ($275.1B season, $12.9B Black Friday)</a></li>
-          <li><a href="https://nrf.com/media-center/press-releases/thanksgiving-holiday-weekend-draws-a-record-203-million-shoppers">NRF: Thanksgiving weekend draws a record 202.9M shoppers</a></li>
-          <li><a href="https://nrf.com/media-center/press-releases/cnbc-nrf-retail-monitor-s-december-data-shows-strong-holiday-season-spending">NRF: 2025 holiday season tops $1 trillion</a></li>
+          <li><a href="https://news.adobe.com/">Adobe Newsroom: Black Friday 2026 hits $13.1B online (+11.1%)</a></li>
+          <li><a href="https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record">Adobe: 2026 US holiday online forecast ($15.1B Cyber Monday; 2025 season $257.8B)</a></li>
+          <li><a href="https://news.adobe.com/news/2025/12/adobe-cyber-monday-hits-record">Adobe: Cyber Monday 2025 hits record $14.25B</a></li>
+          <li><a href="https://techcrunch.com/2025/11/29/black-friday-sets-online-spending-record-of-11-8b-adobe-says">TechCrunch: Black Friday 2025 reaches $11.8B online</a></li>
+          <li><a href="https://nrf.com/media-center/press-releases/nrf-forecasts-2026-holiday-sales-growth-as-consumers-remain-resilient">NRF: 2025 final holiday sales ($972B) and 2026 forecast ($1.013T)</a></li>
+          <li><a href="https://nrf.com/media-center/press-releases/thanksgiving-holiday-weekend-draws-a-record-203-million-shoppers">NRF / Prosper Insights &amp; Analytics: Thanksgiving weekend 2025 draws 202.9M shoppers</a></li>
           <li><a href="https://nrf.com/insights/holiday-and-seasonal-trends/winter-holidays/historical-highlights">NRF: Winter holidays, historical highlights</a></li>
-          <li><a href="https://business.adobe.com/blog/prime-day-event-drove-24-billion-in-online-spend-across-us-retailers">Adobe: Prime Day 2025 drove $24.1B</a></li>
-          <li><a href="https://mma.prnewswire.com/media/2821230/Syntun_2025_Double_11_Sales_Data_Briefing.pdf?p=pdf">Syntun: 2025 Double 11 sales briefing (¥1.695T)</a></li>
+          <li><a href="https://www.salesforce.com/news/press-releases/2025/12/05/cyber-week-ai-agents-sales/">Salesforce: Black Friday 2025 drives $79B in global online sales</a></li>
+          <li><a href="https://business.adobe.com/blog/prime-day-event-drove-24-billion-in-online-spend-across-us-retailers">Adobe: Prime Day 2025 drove $24.1B online across US retailers</a></li>
+          <li><a href="https://mma.prnewswire.com/media/2821230/Syntun_2025_Double_11_Sales_Data_Briefing.pdf?p=pdf">Syntun: 2025 Double 11 sales briefing (CN¥1.695T)</a></li>
           <li><a href="https://fortune.com/2019/11/11/china-singles-day-sales-alibaba/">Fortune: Alibaba Singles' Day 2019 ($38.4B)</a></li>
-          <li><a href="https://www.milenio.com/negocios/2025-supero-9-6-meta-ventas">Milenio: El Buen Fin 2025 reaches MX$219.2B</a></li>
-          <li><a href="https://business.adobe.com/uk/blog/uk-online-retail-spending-hits-record-high">Adobe UK: Black Friday £1.16B online</a></li>
+          <li><a href="https://www.milenio.com/negocios/2025-supero-9-6-meta-ventas">Milenio (citing Secretaría de Economía): El Buen Fin 2025 reaches MX$219.2B</a></li>
+          <li><a href="https://business.adobe.com/uk/blog/uk-online-retail-spending-hits-record-high">Adobe UK: Black Friday (£1.16B) and Boxing Day (£500M+) 2025 online spending</a></li>
           <li><a href="https://www.goodmorningamerica.com/news/story/black-friday-online-sales-dip-1st-time-89b-81422340">ABC: Black Friday online sales dip for the first time (2021)</a></li>
-          <li><a href="https://www.digitalcommerce360.com/article/black-friday-ecommerce-sales">Digital Commerce 360: Black Friday ecommerce history</a></li>
+          <li><a href="https://www.digitalcommerce360.com/article/black-friday-ecommerce-sales">Digital Commerce 360: Black Friday e-commerce history</a></li>
         </ul>
-        <p class="colophon">One page from Daily Hidden Gems · Charts are hand-drawn SVG · Text and charts written on Black Friday 2026, before that day's results came out.</p>
+        <p class="colophon">One page from Daily Hidden Gems · Custom SVG charts · Updated November 29, 2026, with Black Friday 2026 online totals ahead of Cyber Monday 2026.</p>
       </div>
     </footer>
 
-    <div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="sr-only" id="sr-status" role="status" aria-live="polite"></div>
   </body>
 </html>
